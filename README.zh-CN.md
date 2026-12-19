@@ -2,27 +2,38 @@
 
 [English](README.md) · [版本下载](https://github.com/kedoupi/magpie-studio-lab/releases/tag/v1.4.0) · [配置说明](docs/configuration.md) · [安全说明](SECURITY.md) · [MIT 许可证](LICENSE)
 
-在 [Magpie](https://usemagpie.ai/docs/plugins) 里使用已有的 [AIStudio2API](https://github.com/Mag1cFall/AIStudio2API) Playground 模型。Studio Lab 自动发现对话模型，支持普通和流式回复，在额度卡上显示账号池状态。开启明细后，还能查看最多 5 个账号的今日统计和冷却时间，卡片只显示账号编号。
+把已有的 [AIStudio2API](https://github.com/Mag1cFall/AIStudio2API) Playground 接入 [Magpie](https://usemagpie.ai/)，自动发现对话模型，支持普通和流式回复。在额度卡上就能查看账号池忙闲、测试连接。
 
-## 安装 v1.4.0
+**[在 Magpie 中打开安装页](https://usemagpie.ai/p/github/kedoupi/magpie-studio-lab)** · [先下载 AIStudio2API](https://github.com/Mag1cFall/AIStudio2API/releases)
 
-**已有 AIStudio2API**，准备好可信的服务地址和模型 API Key 即可。**还没安装**，请先[下载 AIStudio2API](https://github.com/Mag1cFall/AIStudio2API/releases)，添加有权使用的账号并启动 Playground。插件不会代装或管理该服务。
+<p>
+  <img src="docs/images/pool.png" width="380" alt="默认汇总，服务已就绪，3 个账号中 2 个空闲、1 个忙碌">
+  <img src="docs/images/details.png" width="380" alt="可选明细，按编号显示今日请求、成功率和冷却时间">
+</p>
 
-在运行 Magpie 的机器上执行以下命令。Magpie 使用 Bun 加载插件，无需编译或执行 npm install。
+*Magpie 额度卡示例，使用模拟数据。第一张是默认汇总，第二张是开启明细后有账号冷却的情况。*
+
+## 首次安装
+
+**已有服务**，请准备好模型 API Key，并确认服务地址可信、从 Magpie 所在机器可以访问。**还没部署**，请先[安装 AIStudio2API](https://github.com/Mag1cFall/AIStudio2API/releases)，添加有权使用的账号并启动 Playground。插件不会代装或管理该服务。
+
+1. **安装插件**。在装有 Magpie 的机器上[打开安装页](https://usemagpie.ai/p/github/kedoupi/magpie-studio-lab)，允许浏览器打开 Magpie。核对来源为 `kedoupi/magpie-studio-lab`，确认信任后点**安装**。链接使用仓库当前版本，点击链接本身不会安装。
+2. **登录 Studio Lab**。选择**连接已有 AIStudio2API**，输入服务根地址或带 `/v1` 的地址，例如 `https://studio.example.org/team/v1`。仅本机回环地址允许 HTTP。
+3. **填写模型 API Key**。只用该服务签发的模型密钥。请勿填写 Google 密码或后台管理密码。Magpie 会把密钥和规范化后的服务地址保存在插件认证存储中。
+4. **验证连接**。使用默认设置，在 Studio Lab 额度卡点**测试连接**。看到「已就绪」和「模型目录可读」且模型数大于零，就可以在客户端选模型了。这一步不发对话，实际聊天会使用账号额度。
+
+<details>
+<summary>安装页打不开，或想固定到 v1.4.0？</summary>
+
+以下方式可以替代第 1 步，只选一种。Magpie 使用 Bun 加载插件，无需编译或执行 `npm install`。
 
 ```sh
 magpie plugin add 'github:kedoupi/magpie-studio-lab#v1.4.0'
 ```
 
-也可以下载并解压 [v1.4.0 源码包](https://github.com/kedoupi/magpie-studio-lab/archive/refs/tags/v1.4.0.zip)，在解压目录的上一级执行 `magpie plugin add ./magpie-studio-lab-1.4.0`，安装后保留该目录。两种方式选一种，避免重复安装。若需固定到已审查的提交，可将 `#` 后的版本标签替换为完整提交 ID。
+也可以下载并解压 [v1.4.0 源码包](https://github.com/kedoupi/magpie-studio-lab/archive/refs/tags/v1.4.0.zip)，在解压目录的上一级执行 `magpie plugin add ./magpie-studio-lab-1.4.0`。保留解压目录。安装完成后从第 2 步继续。若需固定到已审查的提交，可将命令中 `#` 后的版本标签替换为完整提交 ID。
 
-## 连接与验证
-
-1. 在 Magpie 里选择 **Studio Lab** 登录。填入**服务地址**，例如 `https://studio.example.org/team/v1`。也可以填写服务根地址。仅本机回环地址允许 HTTP。
-2. 输入该服务的**模型 API Key**。请勿填写 Google 密码或后台管理密码。Magpie 会把密钥和规范化后的服务地址保存在插件认证存储中。
-3. 在额度卡点**测试连接**，检查服务状态和对话模型数量。这一步不会发送对话。要验证实际回复，可在客户端选择一个 Studio Lab 模型发送短题，这会使用账号额度。
-
-插件提示和卡片使用中文。点**刷新状态**可更新卡片。启用明细且宿主支持卡片操作时，点**查看详情**可查看成功、失败、取消及限流次数。
+</details>
 
 ## 选择显示内容
 
@@ -36,9 +47,17 @@ magpie plugin add 'github:kedoupi/magpie-studio-lab#v1.4.0'
 
 建议先用默认设置。状态接口要求管理权限时，保留服务认证，模型密钥仍可独立用于对话。启用明细前请阅读[配置说明与风险](docs/configuration.md)。请求数和并发数不能换算成剩余额度。
 
-## 找不到模型时
+插件提示和卡片使用中文。点**刷新状态**可更新卡片。明细使用编号代替账号名。账号超过 5 个时只显示汇总。启用明细且宿主支持卡片操作时，点**查看详情**可查看成功、失败、取消及限流次数。
 
-先确认 Playground 正在运行，Magpie 已开启订阅账号发现，再刷新目录并检查 Magpie 的模型选择。目录里有模型也不代表当前套餐有权调用。图片输入和工具调用取决于模型。插件不支持 Build、图片生成和转写。Google 登录和账号调度由 AIStudio2API 负责。
+## 常见问题
+
+| 现象 | 先检查 |
+| --- | --- |
+| 服务认证失败 | 确认填写的是该服务的模型 API Key。更换地址或端口后重新登录。 |
+| 账号统计需管理认证 | 如果模型目录可读，仍可尝试对话。保留后台认证，无需为显示统计关闭它。 |
+| 目录为空或客户端缺少模型 | 确认 Playground 正在运行，Magpie 已开启订阅账号发现，再刷新目录并检查网关的模型选择。 |
+
+目录里有模型也不代表当前套餐有权调用。图片输入和工具调用取决于模型。插件不支持 Build、图片生成和转写。Google 登录和账号调度由 AIStudio2API 负责。
 
 ## 兼容性
 
