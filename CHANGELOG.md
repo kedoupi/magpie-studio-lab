@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.4.0 — unreleased
+## 1.4.0 — 2026-12-19
 
 - Standalone Magpie provider with English and Chinese installation guides.
 - Optional account details, daily statistics and cooldowns directly from AIStudio2API, with separate HTTP status and model access.
