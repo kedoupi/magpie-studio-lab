@@ -1,0 +1,40 @@
+{
+  "name": "magpie-studio-lab",
+  "version": "1.4.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.mjs",
+  "magpie": {
+    "name": "Studio Lab",
+    "summary": {
+      "en": "Connect AIStudio2API to Magpie. Discover chat models, test connectivity, and optionally view anonymous account status and daily usage.",
+      "zh": "连接已有的 AIStudio2API，自动发现对话模型、测试连接，可选查看匿名账号状态和今日统计。"
+    },
+    "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIj48cGF0aCBkPSJNMTAgNGgxMG0tOCAwdjlMNCAyNXEtMiA0IDMgNGgxNnE1IDAgMy00bC04LTEyVjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzUzNTZlZCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBmaWxsPSIjMTNiOWQ0IiBkPSJNOCAyNmw0LTZxMy0yIDYgMGw0IDZaIi8+PHBhdGggZmlsbD0iIzhkNTBlZiIgZD0iTTI2IDVxMSA1IDUgNS00IDEtNSA1LTEtNC01LTUgNCAwIDUtNSIvPjwvc3ZnPg=="
+  },
+  "description": "Magpie provider for AIStudio2API with model discovery, account status and daily usage",
+  "license": "MIT",
+  "repository": "github:kedoupi/magpie-studio-lab",
+  "keywords": [
+    "magpie",
+    "magpie-plugin",
+    "aistudio2api",
+    "gemini"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:bun": "bun test ./tests"
+  },
+  "files": [
+    "index.mjs",
+    "upstream.mjs",
+    "status.mjs",
+    "accounts.mjs",
+    "README.zh-CN.md",
+    "docs",
+    "assets",
+    "AGENTS.md",
+    "SECURITY.md",
+    "CHANGELOG.md"
+  ]
+}

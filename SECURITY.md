@@ -1,0 +1,8 @@
+# Security
+
+Studio Lab runs with the permissions of the Magpie plugin host. Review the code before installation. Use a trusted server, keep access controls enabled, and pin a reviewed version when reproducibility matters.
+
+- **Model traffic.** Magpie stores your model API key and the service address. The plugin sends the key to model discovery and chat on that service. Requests may contain sensitive prompts, attachments and tool results. Chat output is streamed as received. Treat it as untrusted.
+- **Status.** Anonymous reads do not use the model key. Direct details process account labels and identifiers in memory for aggregation. The UI displays only fixed state names, tiers, counters and durations. Anonymous display does not mean that the backend returns anonymous data.
+- **Optional admin access.** The authenticated mode requires full admin credentials. Use it only in an isolated process environment with trusted plugins. Environment values can be inherited or inspected by other code. Requests are limited to the pinned HTTPS service, including the proxy prefix. The plugin attempts logout; upstream timeouts or network failures can prevent immediate revocation. No admin credentials or session cookies are persisted by Studio Lab. See [configuration](docs/configuration.md).
+- **Reports.** Use GitHub private vulnerability reporting if enabled, or a private channel agreed with the maintainer. Do not open a public issue with security details, credentials, screenshots of accounts, raw server responses or request logs. Include versions and a minimal synthetic reproduction. Revoke affected credentials directly at the issuing service if exposed.
